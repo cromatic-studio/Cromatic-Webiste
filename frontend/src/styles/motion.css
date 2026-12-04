@@ -1,0 +1,43 @@
+/* Reveal motion from the guide: confident, never bouncy. Hidden states apply only under .js, so content shows without scripts */
+
+/* section wipes, 550 ms in-out */
+[data-reveal="wipe"] { transition: clip-path .55s var(--ease-in-out); }
+.js [data-reveal="wipe"]:not([data-in]) { clip-path: var(--wipe-from); }
+.wipe--diagonal { --wipe-from: polygon(0 0, 0 0, 0 0, 0 0); }
+.wipe--iris { --wipe-from: circle(0% at 50% 40%); }
+.wipe--edge { --wipe-from: inset(0 100% 0 0); }
+.js .wipe--diagonal[data-in] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.js .wipe--iris[data-in] { clip-path: circle(150% at 50% 40%); }
+.js .wipe--edge[data-in] { clip-path: inset(0 0 0 0); }
+
+/* headline lines slide up out of a mask, 500 ms, 150 ms per line */
+.headline__line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.headline__text { display: inline-block; transition: transform .5s var(--ease-out) calc(var(--i, 0) * 150ms); }
+.js .headline:not(.headline--load):not([data-in]) .headline__text { transform: translateY(115%); }
+/* the hero headline animates on load with CSS alone, so it never waits for JS */
+.headline--load .headline__text { animation: headline-rise .5s var(--ease-out) calc(120ms + var(--i, 0) * 150ms) backwards; }
+@keyframes headline-rise { from { transform: translateY(115%); } }
+
+/* cards rise 60 px and untilt from 4 degrees, 500 ms */
+[data-reveal="card"] { transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal-group]:not([data-in]) > [data-reveal="card"] { opacity: 0; transform: translateY(60px) rotate(4deg); }
+
+/* tags fade and rise 30 px, 120 ms apart */
+[data-reveal="tag"] { transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); transition-delay: calc(300ms + var(--i, 0) * 120ms); }
+.js [data-reveal-group]:not([data-in]) [data-reveal="tag"] { opacity: 0; transform: translateY(30px); }
+
+/* icons draw themselves in, 600 ms */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .6s var(--ease-out) .2s; }
+.js [data-reveal-group]:not([data-in]) .draw { stroke-dashoffset: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="wipe"], .js [data-reveal="wipe"]:not([data-in]), .js [data-reveal="wipe"][data-in] { clip-path: none; }
+  .js [data-reveal="wipe"]:not([data-in]) { opacity: 0; }
+  [data-reveal="wipe"] { transition: opacity 150ms linear; }
+  .headline__text, .js .headline:not(.headline--load):not([data-in]) .headline__text { transform: none; }
+  .js .headline:not(.headline--load):not([data-in]) .headline__text { opacity: 0; }
+  .headline__text { transition: opacity 150ms linear; }
+  .headline--load .headline__text { animation: none; }
+  [data-reveal="card"], [data-reveal="tag"], .js [data-reveal-group]:not([data-in]) > [data-reveal="card"], .js [data-reveal-group]:not([data-in]) [data-reveal="tag"] { transform: none; transition: opacity 150ms linear; }
+  .draw, .js [data-reveal-group]:not([data-in]) .draw { stroke-dashoffset: 0; transition: none; }
+}

@@ -1,0 +1,11 @@
+/* tokens.css: from the Cromatic brand guide; font vars point at next/font */
+:root {
+  --orange:#FF7E3C; --pink:#FA3B68; --magenta:#E12A82; --purple:#691B8C; --violet:#3B0F5E; --ink:#0F131B;
+  --ink-700:#232A38; --ink-500:#5B6475; --ink-300:#A8AEBA; --ivory:#F4EEE2; --ivory-200:#E8E0D0; --paper:#FBF8F2;
+  --error:#B3123E; --success:#14774F;
+  --grad:linear-gradient(120deg,var(--orange),var(--pink) 55%,var(--purple));
+  --grad-warm:linear-gradient(90deg,var(--orange),var(--pink));
+  --font-sans:var(--font-poppins),'Poppins',system-ui,sans-serif; --font-mono:var(--font-dm-mono),'DM Mono',ui-monospace,monospace;
+  --radius-sm:12px; --radius-md:24px; --radius-lg:56px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in-out:cubic-bezier(.7,0,.2,1);
+}

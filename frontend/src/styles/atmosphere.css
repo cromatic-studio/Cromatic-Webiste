@@ -1,0 +1,53 @@
+/* Atmosphere layers. Reactive sections move them by inline transform only (see Atmosphere.jsx), so frames never repaint */
+.atmo {
+  position: relative; isolation: isolate; overflow: clip; /* clip, not hidden: hidden would break sticky children */
+  /* grain tiles: noise mapped to alpha on white (dark grounds) or black (light grounds); no blend modes */
+  --grain-light: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.atmo__layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.atmo__content { position: relative; z-index: 1; }
+
+.atmo__glow {
+  inset: -140px;
+  background:
+    radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--purple) 70%, transparent), transparent 52%),
+    radial-gradient(circle at 12% 95%, color-mix(in srgb, var(--pink) 40%, transparent), transparent 48%);
+}
+.atmo--violet .atmo__glow {
+  background:
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--purple) 60%, transparent), transparent 55%),
+    radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--pink) 22%, transparent), transparent 50%);
+}
+.atmo--purple .atmo__glow {
+  background:
+    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--pink) 28%, transparent), transparent 50%),
+    radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--violet) 70%, transparent), transparent 55%);
+}
+
+.atmo__grain { inset: -80px; background-image: var(--grain-light); background-size: 220px 220px; opacity: 0.22; }
+.atmo--ivory .atmo__grain { background-image: var(--grain-dark); opacity: 0.1; }
+.atmo--orange .atmo__grain { background-image: var(--grain-dark); opacity: 0.14; }
+/* only cursor-reactive sections pay for GPU layers */
+.atmo--reactive .atmo__glow, .atmo--reactive .atmo__grain { will-change: transform; }
+
+/* small elements that follow the cursor by transform: the lit grain spot and the warm halo */
+.atmo__spot, .atmo__halo { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; border-radius: 50%; opacity: 0; will-change: transform, opacity; transition: opacity .4s var(--ease-out); }
+.atmo__spot {
+  width: 520px; height: 520px; background-image: var(--grain-light); background-size: 220px 220px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent);
+}
+.atmo--orange .atmo__spot, .atmo--ivory .atmo__spot { background-image: var(--grain-dark); }
+.atmo__halo {
+  width: 600px; height: 600px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--orange) 18%, transparent), color-mix(in srgb, var(--pink) 12%, transparent) 64%, transparent);
+}
+.atmo[data-hover] .atmo__spot { opacity: 0.55; }
+.atmo[data-hover] .atmo__halo { opacity: 1; }
+
+.atmo__field { width: 100%; height: 100%; }
+.atmo--reactive .depth { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo__spot, .atmo__halo { display: none; }
+}
