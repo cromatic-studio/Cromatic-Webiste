@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.gstack/
+.superpowers/
+.agents/
+Reel/
+.DS_Store
+*.log
+docs/
+.vscode/
