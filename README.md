@@ -35,7 +35,7 @@ All copy, project details and asset paths live in `src/content.js`. Asset paths 
 Web versions of the reels were made with ffmpeg from the originals in `Reel/`:
 
 ```bash
-ffmpeg -i in.mp4 -vf "scale=720:1280,fps=30" -c:v libx264 -crf 27 -c:a aac -b:a 96k -movflags +faststart reel-N.mp4
+ffmpeg -i in.mp4 -vf "fps=30" -c:v libx264 -preset slow -crf 22 -maxrate 3300k -bufsize 6600k -c:a aac -b:a 128k -movflags +faststart reel-N.mp4  # 1080x1920; set maxrate so the file stays under Cloudflare's 25 MiB limit
 ffmpeg -i in.mp4 -t 12 -an -vf "scale=540:960,fps=30" -c:v libx264 -crf 29 -movflags +faststart reel-N-preview.mp4
 ffmpeg -ss 1.5 -i in.mp4 -frames:v 1 -vf scale=720:-1 -q:v 3 reel-N.jpg
 ```

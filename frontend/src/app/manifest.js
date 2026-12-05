@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 import { SITE_NAME, SITE_DESCRIPTION } from '../lib/seo';
 
 export default function manifest() {
