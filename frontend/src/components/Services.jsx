@@ -7,13 +7,13 @@ import { TONES } from './tones';
 
 const lines = (s) => s.split(/(?<=\.)\s+/);
 
-export default function Services() {
+export default function Services({ as }) {
   return (
     <Section id="services" tone="ivory" wipe="diagonal" atmosphere={{ reactive: false }}>
       <div className="shell">
         <div className="section-head">
           <p className="t-eyebrow">What we do</p>
-          <Headline lines={lines(copy.servicesHeadline)} className="t-h1" />
+          <Headline as={as} lines={lines(copy.servicesHeadline)} className="t-h1" />
         </div>
         <Reveal className="services__grid">
           {services.map((s, i) => {

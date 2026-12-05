@@ -1,4 +1,4 @@
-import { siteUrl, buildMetadata, buildJsonLd, serializeJsonLd } from '../src/lib/seo';
+import { siteUrl, PAGES, pageMetadata, buildMetadata, buildJsonLd, serializeJsonLd } from '../src/lib/seo';
 import robots from '../src/app/robots';
 import sitemap from '../src/app/sitemap';
 import manifest from '../src/app/manifest';
@@ -41,15 +41,27 @@ test('robots allows everything and points at the sitemap', () => {
   delete process.env.SITE_URL;
 });
 
-test('the sitemap lists the home page with its images as absolute URLs', () => {
+test('the sitemap lists the home page with its images, then every standalone page', () => {
   process.env.SITE_URL = BASE;
   const [home, ...rest] = sitemap();
   delete process.env.SITE_URL;
-  expect(rest).toHaveLength(0);
   expect(home.url).toBe(`${BASE}/`);
   expect(home.images).toContain(`${BASE}/work/roast-room.jpg`);
   expect(home.images).toContain(`${BASE}/reels/reel-1.jpg`);
   home.images.forEach((u) => expect(u.startsWith(`${BASE}/`)).toBe(true));
+  expect(rest.map((p) => p.url)).toEqual(['/services', '/work', '/reels', '/faq'].map((p) => `${BASE}${p}`));
+});
+
+test.each(Object.entries(PAGES))('the %s page has its own canonical, title and description', (_, page) => {
+  const m = pageMetadata(page);
+  expect(m.alternates.canonical).toBe(page.path);
+  expect(m.openGraph.url).toBe(page.path);
+  expect(m.title.length).toBeLessThanOrEqual(60);
+  expect(m.description.length).toBeGreaterThanOrEqual(70);
+  expect(m.description.length).toBeLessThanOrEqual(160);
+  expect(m.openGraph.title).toBe(`${page.title} · Cromatic`);
+  expect(m.openGraph.images[0].url).toBe('/opengraph-image.png');
+  expect(m.twitter.images[0].url).toBe('/twitter-image.png');
 });
 
 test('the web manifest names the site and offers 192 and 512 px icons', () => {

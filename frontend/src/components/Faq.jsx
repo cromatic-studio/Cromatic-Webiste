@@ -2,13 +2,13 @@ import { faq } from '../content';
 import Section from './Section';
 import Headline from './Headline';
 
-export default function Faq() {
+export default function Faq({ as }) {
   return (
     <Section id="faq" tone="ink" atmosphere={{ reactive: false }}>
       <div className="shell faq">
         <div className="section-head">
           <p className="t-eyebrow">Questions</p>
-          <Headline lines={['Good to know.']} className="t-h1" />
+          <Headline as={as} lines={['Good to know.']} className="t-h1" />
         </div>
         <div className="faq__list">
           {faq.map((f) => (

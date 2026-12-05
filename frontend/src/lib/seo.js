@@ -7,6 +7,14 @@ export const SITE_DESCRIPTION = 'Cromatic is a creative and technology studio in
 // date the reels were published on this site
 const REELS_PUBLISHED = '2026-12-04T00:00:00+05:30';
 
+// Standalone pages, one per nav link (titles get " · Cromatic" appended by the layout template)
+export const PAGES = {
+  services: { path: '/services', title: 'Software, AI, Marketing and Branding Services', description: 'Software development, AI and automation, digital marketing, branding, video and packaging from one studio in India. See what each service includes.' },
+  work: { path: '/work', title: 'Our Work: Websites and AI Products', description: 'Selected Cromatic projects: a 3D coffee-roaster website, a motion studio site and an AI recruitment platform, with live links and full-page previews.' },
+  reels: { path: '/reels', title: 'Reels and Video Editing Studio in India', description: 'Short-form reels and edits by Cromatic, a video and creative studio in India. Tap a reel to watch it with sound.' },
+  faq: { path: '/faq', title: 'FAQ: Process, Pricing and Timelines', description: 'Answers to common questions about working with Cromatic: how a project starts, timelines, pricing and working with clients outside India.' },
+};
+
 // Production URL: SITE_URL, else Netlify's URL, else Vercel's production domain
 export function siteUrl(env = process.env) {
   const vercel = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
@@ -37,6 +45,20 @@ export function buildMetadata(env = process.env) {
     },
     icons: { icon: '/favicon.png', apple: '/icon-192.png' },
     ...(Object.keys(verification).length > 0 && { verification }),
+  };
+}
+
+// Same card as app/opengraph-image.png; repeated here because a page's own openGraph drops the layout's image
+const CARD_ALT = 'Cromatic: Ideas. Identity. Impact. Creative and technology studio in India for software, AI, branding and video.';
+
+// Per-page metadata: own title, description, canonical and social cards
+export function pageMetadata({ path, title, description }) {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: 'website', locale: 'en_IN', url: path, siteName: SITE_NAME, title: `${title} · ${SITE_NAME}`, description, images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: CARD_ALT }] },
+    twitter: { card: 'summary_large_image', title: `${title} · ${SITE_NAME}`, description, images: [{ url: '/twitter-image.png', alt: CARD_ALT }] },
   };
 }
 
