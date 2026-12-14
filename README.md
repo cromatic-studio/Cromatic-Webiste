@@ -15,15 +15,15 @@ npm run build    # production build (static page)
 npm run start    # serve the production build
 ```
 
-## Booking pop-up (Koalendar)
+## Booking pop-up (cal.id)
 
-Set your Koalendar booking page in `src/config.js`:
+Set your cal.id booking page in `frontend/src/config.js`:
 
 ```js
-export const BOOKING_URL = 'https://koalendar.com/e/meet-with-cromatic';
+export const BOOKING_URL = 'https://cal.id/cromatic';
 ```
 
-Every "Start a project" button opens Koalendar's booking pop-up. If Koalendar's script is blocked or slow, the button opens the booking page in a new tab instead.
+Every "Start a project" button opens cal.id's booking pop-up (`data-cal-link="cromatic"`, loaded from `https://cal.id/embed-link/embed.js` in `frontend/src/lib/booking.js`). If the script is blocked or slow, the button opens the booking page in a new tab instead.
 
 ## Content and assets
 
@@ -54,8 +54,9 @@ Fill in `CONTACT` in `src/config.js` (email, phone, Instagram URL, LinkedIn URL)
 
 ## SEO
 
-- **Set your domain.** Canonical links, the sitemap, `robots.txt`, social cards and structured data all use the production URL. It is read from `SITE_URL`, or picked up automatically from Netlify (`URL`) or Vercel (`VERCEL_PROJECT_PRODUCTION_URL`). Set `SITE_URL=https://your-domain` if you host anywhere else; without it the build uses `http://localhost:3000`.
+- **Set your domain.** Canonical links, the sitemap, `robots.txt`, social cards and structured data all use the production URL. It is read from `SITE_URL`, or picked up automatically from Netlify (`URL`) or Vercel (`VERCEL_PROJECT_PRODUCTION_URL`). Set `SITE_URL=https://your-domain` if you host anywhere else; without it the build uses `http://localhost:3000`. It is set in `frontend/.env.production` (currently the `workers.dev` URL); change it there when you attach a custom domain.
 - **Search Console and Bing.** Set `GOOGLE_SITE_VERIFICATION` and/or `BING_SITE_VERIFICATION` to the token each tool gives you, rebuild, verify, then submit `https://your-domain/sitemap.xml`.
+- **Standalone pages.** `/services`, `/work`, `/reels` and `/faq` are real pages with their own title, description, canonical and sitemap entry, and the nav links to them instead of `#` anchors. Their titles and descriptions live in `PAGES` in `src/lib/seo.js`.
 - **What the build emits:** title and description, canonical, Open Graph and Twitter cards with `src/app/opengraph-image.png` (1200×630), robots rules with large image previews, `/robots.txt`, `/sitemap.xml` (with image entries), `/manifest.webmanifest`, a 404 page, and schema.org JSON-LD (Organization with logo, services and contact, WebSite, WebPage, a VideoObject per reel, the portfolio as an ItemList, and the FAQ). All of it lives in `src/lib/seo.js` and `src/app/{robots,sitemap,manifest}.js`.
 - **Contact details feed the structured data:** filling `CONTACT` in `src/config.js` adds your email, phone and social profiles (`sameAs`) to the Organization markup.
 - Check the live page with Google's [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema Markup Validator](https://validator.schema.org/).

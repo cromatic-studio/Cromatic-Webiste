@@ -9,12 +9,12 @@ test('sections run in the designed order', () => {
   expect([...container.querySelectorAll('section')].map((s) => s.id)).toEqual(['top', 'studio', 'services', 'work', 'reels', 'tools', 'process', 'faq', 'close']);
 });
 
-test('two gradient buttons on the page (hero and close), every booking link wired to Koalendar', () => {
+test('two gradient buttons on the page (hero and close), every booking link wired to cal.id', () => {
   const { container } = render(<Home />);
   expect(container.querySelectorAll('.btn--gradient')).toHaveLength(2);
   const ctas = screen.getAllByRole('link', { name: /Start a project/ });
   expect(ctas).toHaveLength(3);
-  ctas.forEach((a) => expect(a).toHaveAttribute('data-koalendar-widget'));
+  ctas.forEach((a) => expect(a).toHaveAttribute('data-cal-link', 'cromatic'));
 });
 
 test('the process runs Discover, Design, Build, Launch', () => {

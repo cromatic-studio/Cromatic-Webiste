@@ -3,14 +3,14 @@ import { useEffect } from 'react';
 import { BOOKING_URL } from '../config';
 import { initBooking } from '../lib/booking';
 
-// Plain link until Koalendar's widget loads; then the widget opens its pop-up instead
+// Plain link until cal.id's widget loads; then the widget opens its pop-up instead
 export default function StartProject({ variant = 'gradient', className = '' }) {
   useEffect(() => initBooking(), []);
   return (
     <a
       className={`btn btn--${variant} ${className}`.trim()}
       href={BOOKING_URL}
-      data-koalendar-widget=""
+      data-cal-link="cromatic"
       target="_blank"
       rel="noopener noreferrer"
     >
