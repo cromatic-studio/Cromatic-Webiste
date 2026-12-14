@@ -37,7 +37,7 @@ test('initBooking adds the widget once and queues init for it', async () => {
   initBooking();
   initBooking();
   expect(scripts()).toHaveLength(1);
-  expect(window.Cal.props.map((args) => args[0])).toEqual(['init']);
+  expect(window.Cal.q.map((args) => args[0])).toEqual(['init']);
 });
 
 test('several buttons load the widget once', async () => {

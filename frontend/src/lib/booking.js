@@ -5,7 +5,7 @@ let started = false;
 export function initBooking() {
   if (started || typeof window === 'undefined') return;
   started = true;
-  const Cal = (window.Cal = window.Cal || function () { (Cal.props = Cal.props || []).push(arguments); });
+  const Cal = (window.Cal = window.Cal || function () { (Cal.q = Cal.q || []).push(arguments); });
   const s = document.createElement('script');
   s.src = WIDGET_SRC;
   s.async = true;
