@@ -10,7 +10,7 @@ export default function StartProject({ variant = 'gradient', className = '' }) {
     <a
       className={`btn btn--${variant} ${className}`.trim()}
       href={BOOKING_URL}
-      data-cal-link="cromatic"
+      data-cal-link="cromatic/discovery-call"
       target="_blank"
       rel="noopener noreferrer"
     >

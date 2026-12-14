@@ -14,7 +14,7 @@ test('two gradient buttons on the page (hero and close), every booking link wire
   expect(container.querySelectorAll('.btn--gradient')).toHaveLength(2);
   const ctas = screen.getAllByRole('link', { name: /Start a project/ });
   expect(ctas).toHaveLength(3);
-  ctas.forEach((a) => expect(a).toHaveAttribute('data-cal-link', 'cromatic'));
+  ctas.forEach((a) => expect(a).toHaveAttribute('data-cal-link', 'cromatic/discovery-call'));
 });
 
 test('the process runs Discover, Design, Build, Launch', () => {

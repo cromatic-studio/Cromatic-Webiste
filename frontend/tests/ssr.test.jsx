@@ -6,7 +6,7 @@ test('the page renders on the server without browser APIs', () => {
   const html = renderToString(<Home />);
   expect(html).toContain('Ideas.');
   expect(html).toContain('Built for what');
-  expect(html).toContain('href="https://cal.id/cromatic"');
+  expect(html).toContain('href="https://cal.id/cromatic/discovery-call"');
 });
 
 test('the server HTML carries the structured data graph', () => {

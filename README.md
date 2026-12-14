@@ -20,10 +20,10 @@ npm run start    # serve the production build
 Set your cal.id booking page in `frontend/src/config.js`:
 
 ```js
-export const BOOKING_URL = 'https://cal.id/cromatic';
+export const BOOKING_URL = 'https://cal.id/cromatic/discovery-call';
 ```
 
-Every "Start a project" button opens cal.id's booking pop-up (`data-cal-link="cromatic"`, loaded from `https://cal.id/embed-link/embed.js` in `frontend/src/lib/booking.js`). If the script is blocked or slow, the button opens the booking page in a new tab instead.
+Every "Start a project" button opens cal.id's booking pop-up (`data-cal-link="cromatic/discovery-call"`, loaded from `https://cal.id/embed-link/embed.js` in `frontend/src/lib/booking.js`). If the script is blocked or slow, the button opens the booking page in a new tab instead.
 
 ## Content and assets
 

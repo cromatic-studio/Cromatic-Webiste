@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 
 const WIDGET = 'https://cal.id/embed-link/embed.js';
-const URL_ = 'https://cal.id/cromatic';
+const URL_ = 'https://cal.id/cromatic/discovery-call';
 
 // booking.js keeps module state, so each test gets a fresh copy
 async function fresh() {
@@ -20,7 +20,7 @@ test('StartProject is a real link to the cal.id page, marked for the widget', as
   render(<StartProject variant="gradient" />);
   const a = screen.getByRole('link', { name: /Start a project/ });
   expect(a.getAttribute('href')).toBe(URL_);
-  expect(a).toHaveAttribute('data-cal-link', 'cromatic');
+  expect(a).toHaveAttribute('data-cal-link', 'cromatic/discovery-call');
   expect(a).toHaveAttribute('target', '_blank');
   expect(a.getAttribute('rel')).toContain('noopener');
   expect(a).toHaveClass('btn', 'btn--gradient');

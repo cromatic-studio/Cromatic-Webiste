@@ -21,5 +21,5 @@ test('the nav call to action is the solid ivory booking button', () => {
   const cta = screen.getByRole('link', { name: /Start a project/ });
   expect(cta).toHaveClass('btn--ivory');
   expect(cta).not.toHaveClass('btn--gradient');
-  expect(cta).toHaveAttribute('data-cal-link', 'cromatic');
+  expect(cta).toHaveAttribute('data-cal-link', 'cromatic/discovery-call');
 });
